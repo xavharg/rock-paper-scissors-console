@@ -52,4 +52,6 @@ function playGame() {
     else {
         console.log("Game over, you lose!");
     };
+    console.log("Call playGame() to play again.")
 }
+playGame();
