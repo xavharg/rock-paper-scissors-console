@@ -7,8 +7,6 @@ function getHumanChoice() {
     return prompt("What is your choice: ");
 };
 
-
-
 function getNumericChoice(choice) {
     return (choice === "rock") ? 0 : (choice === 'paper') ? 1 : 2
 }
@@ -24,15 +22,15 @@ function playGame() {
         let score = (((numericHumanChoice - numericComputerChoice) % 3) + 3) % 3;
         switch (score) {
             case 0:
-                console.log(`It's a draw, you both picked ${computerChoice}!`);
+                console.log(`It's a draw, you both picked ${computerChoice}.`);
                 break;
             case 1:
                 console.log(`You win, ${humanChoice} beats ${computerChoice}!`);
-                humanScore++
+                humanScore++;
                 break;
             case 2:
                 console.log(`You lose, ${computerChoice} beats ${humanChoice}!`);
-                computerScore++
+                computerScore++;
                 break;
         };
         return;
@@ -41,6 +39,17 @@ function playGame() {
     let numberOfGames = 0;
     while (numberOfGames < 5) {
         playRound(getHumanChoice(), getComputerChoice())
-        numberOfGames++
+        numberOfGames++;
     }
+
+    const score = humanScore - computerScore;
+    if (score == 0) {
+        console.log("Game over, it's a draw.");
+    }
+    else if (score > 0) {
+        console.log("Game over, you win!");
+    }
+    else {
+        console.log("Game over, you lose!");
+    };
 }
